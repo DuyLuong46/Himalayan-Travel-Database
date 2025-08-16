@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add New Member</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0; padding: 0;
+        }
+        header {
+            background-color: #2c3e50;
+            padding: 20px 0; text-align: center; color: white;
+        }
+        nav a {
+            color: white; margin: 0 15px;
+            text-decoration: none; font-size: 1.2em;
+        }
+        nav a:hover { text-decoration: underline; }
+        main {
+            max-width: 700px;
+            margin: 40px auto;
+            padding: 30px;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+        form label {
+            display: block;
+            margin: 20px 0 8px;
+            font-weight: bold;
+        }
+        form input[type="text"],
+        form select {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        form button {
+            background-color: #2c3e50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        form button:hover {
+            background-color: #34495e;
+        }
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            text-decoration: none;
+            color: #2c3e50;
+            background-color: #ecf0f1;
+            padding: 10px 15px;
+            border-radius: 5px;
+        }
+        .back-link:hover {
+            background-color: #d0d7dc;
+        }
+        .select2-results__options {
+            max-height: 300px !important;
+            overflow-y: auto !important;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('members') }}">Members</a>
+            <a href="{{ url_for('seasons') }}">Seasons</a>
+            <a href="{{ url_for('peaks') }}">Peaks</a>
+            <a href="{{ url_for('about') }}">About</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Add New Member</h2>
+        <form method="POST">
+            <label>First Name:</label>
+            <input type="text" name="fname" required>
+
+            <label>Last Name:</label>
+            <input type="text" name="lname" required>
+
+            <label>Sex:</label>
+            <select name="sex" required>
+                <option value="">Select</option>
+                <option value="M">Male</option>
+                <option value="F">Female</option>
+            </select>
+
+            <label>Injury Type:</label>
+            <select name="injurytype" required>
+                <option value="">Select</option>
+                {% for injury in injuries %}
+                    <option value="{{ injury.type_id }}">{{ injury.description }}</option>
+                {% endfor %}
+            </select>
+
+            <label>Nationality:</label>
+            <select name="citizen" id="nationalitySelect" style="width: 100%;" required>
+                <option value="">Select or search for your country</option>
+                {% for country in countries %}
+                    <option value="{{ country.country_code }}">{{ country.country_name }}</option>
+                {% endfor %}
+            </select>
+
+            <label>Status:</label>
+            <select name="status_code" required>
+                <option value="">Select</option>
+                {% for status in statuses %}
+                    <option value="{{ status.status_code }}">{{ status.description }}</option>
+                {% endfor %}
+            </select>
+
+            <label>Season:</label>
+            <select name="season" required>
+                <option value="">Select</option>
+                {% for season in seasons %}
+                    <option value="{{ season.season_id }}">{{ season.name }}</option>
+                {% endfor %}
+            </select>
+
+            <label>Peak:</label>
+            <select name="peakid" required>
+                <option value="">Select</option>
+                {% for peak in peaks %}
+                    <option value="{{ peak.peakid }}">{{ peak.name }}</option>
+                {% endfor %}
+            </select>
+
+            <label>Expedition Number (4–5 digits):</label>
+            <input type="text" name="expedition_number" pattern="\d{4,5}" required>
+
+            <div style="text-align:center;">
+                <button type="submit">Create Member</button>
+            </div>
+        </form>
+
+        <div style="text-align:center;">
+            <a href="{{ url_for('members') }}" class="back-link">&larr; Back to Members</a>
+        </div>
+    </main>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            $('#nationalitySelect').select2({
+                placeholder: 'Select or search for a country',
+                allowClear: true,
+                width: 'resolve'
+            });
+        });
+    </script>
+</body>
+</html>
